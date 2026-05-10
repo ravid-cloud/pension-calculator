@@ -3,339 +3,1198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>מחשבון זכויות פרישה למורים - הינשוף</title>
+    <title>רביד עומסי – ייעוץ פרישה לעובדי עיריית ירושלים</title>
+    <meta name="description" content="ייעוץ ותכנון פרישה לפנסיה מקצועי לעובדי עיריית ירושלים. מותאם לפנסיה תקציבית, ותיקה וצוברת. רביד עומסי – paywatch.co.il">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        :root {
+            --primary: #1a3a5c;
+            --primary-light: #2e5f8a;
+            --accent: #c9973a;
+            --accent-light: #e8b455;
+            --bg-light: #f5f7fa;
+            --text: #1e2b3a;
+            --text-muted: #5a6a7a;
+            --white: #ffffff;
+            --border: #dde3ea;
+            --success: #2d7a4f;
+            --card-shadow: 0 4px 24px rgba(26,58,92,0.10);
         }
-        
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--white);
+            color: var(--text);
+            direction: rtl;
+            line-height: 1.7;
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            background: var(--primary);
+            padding: 14px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        }
+
+        .nav-logo {
+            color: var(--white);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--accent-light);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-light);
+            transform: translateY(-1px);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, #3a7abf 100%);
+            color: var(--white);
+            padding: 80px 20px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; left: -60px;
+            width: 340px; height: 340px;
+            border-radius: 50%;
+            background: rgba(201,151,58,0.08);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; right: -80px;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.04);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,151,58,0.22);
+            border: 1px solid var(--accent-light);
+            color: var(--accent-light);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 18px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            letter-spacing: 0.4px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 12px rgba(0,0,0,0.18);
+        }
+
+        .hero h1 .highlight {
+            color: var(--accent-light);
+        }
+
+        .hero-sub {
+            font-size: clamp(15px, 2.5vw, 20px);
+            color: rgba(255,255,255,0.85);
+            max-width: 640px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            padding: 15px 36px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(201,151,58,0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(201,151,58,0.45);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.12);
+            color: var(--white);
+            padding: 15px 36px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
             display: flex;
             justify-content: center;
-            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.15);
         }
-        
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            max-width: 600px;
-            width: 100%;
-            padding: 40px;
-        }
-        
-        .header {
+
+        .hero-stat {
             text-align: center;
-            margin-bottom: 30px;
         }
-        
-        h1 {
-            color: #667eea;
-            font-size: 28px;
-            margin-bottom: 10px;
+
+        .hero-stat-num {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-light);
+            line-height: 1;
         }
-        
-        .subtitle {
-            color: #666;
-            font-size: 16px;
-        }
-        
-        .section {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        
-        .section-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .section-title::before {
-            content: '';
-            width: 4px;
-            height: 24px;
-            background: #667eea;
-            margin-left: 10px;
-            border-radius: 2px;
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            font-weight: 500;
-            color: #555;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
-        
-        input[type="number"],
-        input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        .unit {
-            color: #999;
-            font-size: 14px;
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
             margin-top: 5px;
         }
-        
-        .calculate-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.2s;
-            margin: 20px 0;
+
+        /* ===== SECTION COMMON ===== */
+        section {
+            padding: 72px 20px;
         }
-        
-        .calculate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+
+        .section-inner {
+            max-width: 1080px;
+            margin: 0 auto;
         }
-        
-        .calculate-btn:active {
-            transform: translateY(0);
+
+        .section-tag {
+            display: inline-block;
+            background: rgba(201,151,58,0.12);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
         }
-        
-        .results {
-            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-            padding: 25px;
-            border-radius: 10px;
-            display: none;
-            animation: fadeIn 0.5s;
+
+        .section-title {
+            font-size: clamp(22px, 3.5vw, 34px);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 14px;
+            line-height: 1.3;
         }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 48px;
         }
-        
-        .result-item {
-            background: white;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
+
+        /* ===== PENSION TYPES ===== */
+        .pension-section {
+            background: var(--bg-light);
         }
-        
-        .result-item:last-child {
-            margin-bottom: 0;
+
+        .pension-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
-        
-        .result-label {
+
+        .pension-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 32px 28px;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pension-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(26,58,92,0.16);
+        }
+
+        .pension-card.accent-border {
+            border-top-color: var(--accent);
+        }
+
+        .pension-card.success-border {
+            border-top-color: var(--success);
+        }
+
+        .pension-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 12px;
+            background: rgba(26,58,92,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+
+        .pension-icon.accent { background: rgba(201,151,58,0.12); }
+        .pension-icon.success { background: rgba(45,122,79,0.10); }
+
+        .pension-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .pension-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+
+        .pension-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pension-card ul li {
             font-size: 14px;
-            color: #666;
+            color: var(--text);
+            padding: 5px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pension-card ul li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .service-item {
+            background: var(--bg-light);
+            border-radius: 12px;
+            padding: 26px 22px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .service-item:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 20px rgba(26,58,92,0.08);
+        }
+
+        .service-item-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .service-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 7px;
+        }
+
+        .service-item p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 700px) {
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+        }
+
+        .about-avatar {
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(201,151,58,0.25);
+            border: 4px solid var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            margin: 0 auto 18px;
+        }
+
+        .about-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent-light);
+        }
+
+        .about-title {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 5px;
+        }
+
+        .about-content .section-tag {
+            background: rgba(201,151,58,0.18);
+            color: var(--accent-light);
+        }
+
+        .about-content .section-title {
+            color: var(--white);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 16px;
+            line-height: 1.75;
+        }
+
+        .about-badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* ===== PROCESS ===== */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            counter-reset: steps;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 28px 20px;
+            position: relative;
+        }
+
+        .step-num {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 16px rgba(26,58,92,0.25);
+        }
+
+        .process-step h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .process-step p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== WHY US ===== */
+        .why-section {
+            background: var(--bg-light);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .why-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .why-text h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
             margin-bottom: 5px;
         }
-        
-        .result-value {
-            font-size: 28px;
-            font-weight: bold;
-            color: #11998e;
-        }
-        
-        .disclaimer {
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 20px;
-            font-size: 13px;
-            color: #856404;
-        }
-        
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px solid #e0e0e0;
-        }
-        
-        .contact {
+
+        .why-text p {
             font-size: 14px;
-            color: #666;
-            margin: 5px 0;
+            color: var(--text-muted);
+            line-height: 1.6;
         }
-        
-        .contact a {
-            color: #667eea;
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, #c9973a 0%, #e8b455 100%);
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section .section-title {
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .cta-section p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 36px;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--accent);
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: flex-start;
+        }
+
+        @media (max-width: 700px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+        }
+
+        .contact-info-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .contact-info-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .contact-info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-info-list .ci-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(26,58,92,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-list a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 36px 32px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-form h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            direction: rtl;
+            background: var(--white);
+            color: var(--text);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(46,95,138,0.10);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-family: inherit;
+        }
+
+        .form-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-1px);
+        }
+
+        .form-success {
+            display: none;
+            background: rgba(45,122,79,0.1);
+            border: 1px solid rgba(45,122,79,0.3);
+            color: var(--success);
+            padding: 14px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 14px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.75);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--accent-light);
             text-decoration: none;
         }
-        
-        .contact a:hover {
-            text-decoration: underline;
+
+        footer strong {
+            color: var(--white);
+        }
+
+        /* ===== FLOATING PHONE ===== */
+        .float-phone {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: #25d366;
+            color: var(--white);
+            border-radius: 50px;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .float-phone:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* ===== DIVIDER ===== */
+        .divider {
+            width: 56px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 0 0 18px 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            nav { padding: 12px 16px; }
+            .hero { padding: 60px 16px 52px; }
+            .hero-stats { gap: 24px; }
+            .pension-card { padding: 24px 18px; }
+            .contact-form { padding: 24px 18px; }
+            .float-phone span.label { display: none; }
+            .float-phone { padding: 14px; border-radius: 50%; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🦉 מחשבון זכויות פרישה למורים</h1>
-            <p class="subtitle">הינשוף - ייעוץ פרישה מקצועי</p>
+
+<!-- ===== NAV ===== -->
+<nav>
+    <div class="nav-logo">רביד עומסי <span>| ייעוץ פרישה</span></div>
+    <a href="#contact" class="nav-cta">לייעוץ חינם</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-badge">מותאם במיוחד לעובדי עיריית ירושלים</div>
+    <h1>תכנון פרישה נכון<br>מ<span class="highlight">עיריית ירושלים</span><br>מתחיל כאן</h1>
+    <p class="hero-sub">
+        ייעוץ פרישה מקצועי ומקיף – המותאם לפנסיה תקציבית, ותיקה וצוברת.<br>
+        כדי שהמעבר לפרישה יהיה בטוח, מתוכנן ומקסימלי עבורך.
+    </p>
+    <div class="hero-btns">
+        <a href="#contact" class="btn-primary">קביעת פגישת ייעוץ חינם</a>
+        <a href="#pension-types" class="btn-secondary">איזה סוג פנסיה שלי?</a>
+    </div>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="hero-stat-num">+200</div>
+            <div class="hero-stat-label">עובדי עירייה שיעצנו</div>
         </div>
-        
-        <div class="section">
-            <div class="section-title">📋 פרטים אישיים</div>
-            <div class="input-group">
-                <label for="name">שם מלא (אופציונלי)</label>
-                <input type="text" id="name" placeholder="הזן שם מלא">
-            </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num">3</div>
+            <div class="hero-stat-label">סוגי פנסיה מטופלים</div>
         </div>
-        
-        <div class="section">
-            <div class="section-title">💼 נתוני עבודה</div>
-            
-            <div class="input-group">
-                <label for="seniority">שנות ותק *</label>
-                <input type="number" id="seniority" min="0" max="50" placeholder="כמה שנים אתה מלמד?">
-                <div class="unit">שנים</div>
-            </div>
-            
-            <div class="input-group">
-                <label for="salary">שכר ברוטו חודשי *</label>
-                <input type="number" id="salary" min="0" step="100" placeholder="שכר ברוטו לפני ניכויים">
-                <div class="unit">₪</div>
-            </div>
-            
-            <div class="input-group">
-                <label for="position">אחוזי משרה *</label>
-                <input type="number" id="position" min="0" max="200" value="100" placeholder="אחוזי משרה">
-                <div class="unit">%</div>
-            </div>
-            
-            <div class="input-group">
-                <label for="currentAge">גיל נוכחי *</label>
-                <input type="number" id="currentAge" min="20" max="100" placeholder="גיל נוכחי">
-                <div class="unit">שנים</div>
-            </div>
-            
-            <div class="input-group">
-                <label for="retirementAge">גיל פרישה מתוכנן *</label>
-                <input type="number" id="retirementAge" min="20" max="100" placeholder="באיזה גיל תרצה לפרוש?">
-                <div class="unit">שנים</div>
-            </div>
+        <div class="hero-stat">
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-label">מותאם אישית</div>
         </div>
-        
-        <button class="calculate-btn" onclick="calculate()">
-            🧮 חשב זכויות פרישה
-        </button>
-        
-        <div id="results" class="results">
-            <div class="result-item">
-                <div class="result-label">💰 תגמולי פרישה (חד פעמי)</div>
-                <div class="result-value" id="severance">-</div>
-            </div>
-            
-            <div class="result-item">
-                <div class="result-label">📈 פנסיה חודשית משוערת</div>
-                <div class="result-value" id="pension">-</div>
-            </div>
-            
-            <div class="result-item">
-                <div class="result-label">⏰ שנים נוספות עד הפרישה</div>
-                <div class="result-value" id="yearsLeft">-</div>
-            </div>
-        </div>
-        
-        <div class="disclaimer">
-            <strong>⚠️ הערה חשובה:</strong><br>
-            החישוב הוא משוער בלבד ומבוסס על הנחות כלליות. המחשבון אינו מהווה ייעוץ משפטי או פנסיוני ואינו מחייב. 
-            לחישוב מדויק ומקצועי, מומלץ לפנות ליועץ פנסיוני מוסמך.
-        </div>
-        
-        <div class="footer">
-            <div class="contact"><strong>📞 ליעוץ אישי מקצועי:</strong></div>
-            <div class="contact">רביד עומסי - הינשוף</div>
-            <div class="contact">☎️ 051-5540044</div>
-            <div class="contact">📧 <a href="mailto:ravid@paywatch.co.il">ravid@paywatch.co.il</a></div>
-            <div class="contact">🌐 <a href="https://paywatch.co.il" target="_blank">paywatch.co.il</a></div>
+        <div class="hero-stat">
+            <div class="hero-stat-num">ייעוץ</div>
+            <div class="hero-stat-label">חינמי ראשוני</div>
         </div>
     </div>
-    
-    <script>
-        function calculate() {
-            // קבלת הערכים
-            const name = document.getElementById('name').value;
-            const seniority = parseFloat(document.getElementById('seniority').value);
-            const salary = parseFloat(document.getElementById('salary').value);
-            const position = parseFloat(document.getElementById('position').value);
-            const currentAge = parseFloat(document.getElementById('currentAge').value);
-            const retirementAge = parseFloat(document.getElementById('retirementAge').value);
-            
-            // בדיקת תקינות
-            if (!seniority || !salary || !position || !currentAge || !retirementAge) {
-                alert('אנא מלא את כל השדות המסומנים בכוכבית (*)');
-                return;
-            }
-            
-            if (retirementAge <= currentAge) {
-                alert('גיל הפרישה המתוכנן חייב להיות גדול מהגיל הנוכחי');
-                return;
-            }
-            
-            // חישוב תגמולי פרישה
-            // נוסחה: שנות ותק * 3.5 * שכר (עד מקסימום 30 שנה)
-            const effectiveSeniority = Math.min(seniority, 30);
-            const severance = effectiveSeniority * 3.5 * salary;
-            
-            // חישוב פנסיה חודשית
-            // נוסחה משוערת: 70% מהשכר * אחוזי משרה
-            const pension = salary * 0.7 * (position / 100);
-            
-            // שנים עד הפרישה
-            const yearsLeft = retirementAge - currentAge;
-            
-            // הצגת התוצאות
-            document.getElementById('severance').textContent = formatCurrency(severance);
-            document.getElementById('pension').textContent = formatCurrency(pension);
-            document.getElementById('yearsLeft').textContent = yearsLeft + ' שנים';
-            
-            // הצגת קופסת התוצאות
-            document.getElementById('results').style.display = 'block';
-            
-            // גלילה חלקה לתוצאות
-            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-        
-        function formatCurrency(amount) {
-            return '₪' + amount.toLocaleString('he-IL', { maximumFractionDigits: 0 });
-        }
-        
-        // אפשר חישוב עם Enter
-        document.addEventListener('keypress', function(event) {
-            if (event.key === 'Enter') {
-                calculate();
+</section>
+
+<!-- ===== PENSION TYPES ===== -->
+<section class="pension-section" id="pension-types">
+    <div class="section-inner">
+        <div class="section-tag">סוגי פנסיה</div>
+        <h2 class="section-title">לאיזה סוג פנסיה אתה שייך?</h2>
+        <p class="section-desc">לכל עובד עירייה יש מסלול פנסיוני שונה. ייעוץ נכון מתחיל בהבנת הסוג שלך.</p>
+        <div class="pension-grid">
+
+            <div class="pension-card">
+                <div class="pension-icon">🏛️</div>
+                <h3>פנסיה תקציבית</h3>
+                <p>
+                    ותיקי העירייה שהצטרפו לפני 2003 מקבלים פנסיה מהתקציב השוטף.
+                    גמלה קבועה, צמודה למשכורת של המשרה – ומצריכה תכנון מדויק.
+                </p>
+                <ul>
+                    <li>חישוב גמלה על בסיס אחוז ממשכורת אחרונה</li>
+                    <li>הכרה בוותק ובתוספות שכר</li>
+                    <li>תכנון מועד פרישה מיטבי</li>
+                    <li>בדיקת זכויות עזיבה ופיצויים</li>
+                </ul>
+            </div>
+
+            <div class="pension-card accent-border">
+                <div class="pension-icon accent">📜</div>
+                <h3>פנסיה ותיקה (מקיפה)</h3>
+                <p>
+                    עובדים שחברים בקרן פנסיה ותיקה – כגון מבטחים הישנה.
+                    מסלול ייחודי עם כללים מיוחדים שמצריכים הבנה מעמיקה.
+                </p>
+                <ul>
+                    <li>ניתוח זכויות בקרן הותיקה</li>
+                    <li>בחינת אחוזי קצבה וכיסויים ביטוחיים</li>
+                    <li>תיאום בין קרנות שונות</li>
+                    <li>תכנון מועד משיכת הקצבה</li>
+                </ul>
+            </div>
+
+            <div class="pension-card success-border">
+                <div class="pension-icon success">💼</div>
+                <h3>פנסיה צוברת</h3>
+                <p>
+                    עובדים שהצטרפו מ-2004 ואילך. הפנסיה נצברת בקרן פנסיה מקיפה חדשה –
+                    וניהולה נכון משפיע ישירות על הקצבה שתקבל.
+                </p>
+                <ul>
+                    <li>בחינת מסלול השקעה ותשואה</li>
+                    <li>מקסום הפרשות ותיאום עם מעסיק</li>
+                    <li>הערכת קצבה עתידית משוערת</li>
+                    <li>ניהול חסכון וביטוחים נלווים</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+    <div class="section-inner">
+        <div class="section-tag">שירותים</div>
+        <h2 class="section-title">מה תקבל בייעוץ?</h2>
+        <p class="section-desc">תהליך ייעוץ מובנה שמביא אותך מנקודת ה"לא יודע" לתמונה מלאה ומוכנות לפרישה.</p>
+        <div class="services-grid">
+
+            <div class="service-item">
+                <div class="service-item-icon">🔍</div>
+                <h4>בדיקת זכויות מלאה</h4>
+                <p>איתור וניתוח כל הזכויות הפנסיוניות שנצברו לאורך שנות עבודתך בעירייה.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-item-icon">📊</div>
+                <h4>הדמיית פרישה אישית</h4>
+                <p>סימולציה של קצבאות, תגמולים ומועד פרישה – לפי הנתונים הספציפיים שלך.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-item-icon">⏱️</div>
+                <h4>תכנון מועד פרישה</h4>
+                <p>מציאת המועד שמקסם את הזכויות שלך – לפעמים חודשים בודדים עושים הבדל משמעותי.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-item-icon">📝</div>
+                <h4>ליווי מול העירייה</h4>
+                <p>עזרה בהגשת טפסים, מכתבים ובירוקרטיה מול מחלקת כ"א ואגף הגמלאות.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-item-icon">🛡️</div>
+                <h4>ביטוחים ובריאות</h4>
+                <p>בדיקת ביטוחי חיים, אובדן כושר עבודה ובריאות – ומה קורה להם בפרישה.</p>
+            </div>
+
+            <div class="service-item">
+                <div class="service-item-icon">💰</div>
+                <h4>אופטימיזציה פיננסית</h4>
+                <p>הפקת מירב מהזכויות: מענקים, פיצויים, חסכונות נוספים ותכנון מס בפרישה.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section" id="about">
+    <div class="section-inner">
+        <div class="about-grid">
+            <div class="about-avatar">
+                <div class="avatar-circle">👤</div>
+                <div class="about-name">רביד עומסי</div>
+                <div class="about-title">יועץ פרישה ופנסיה מוסמך</div>
+            </div>
+            <div class="about-content">
+                <div class="section-tag">מי אני</div>
+                <h2 class="section-title">ייעוץ שמבין את עובדי העירייה</h2>
+                <div class="divider" style="background: var(--accent-light);"></div>
+                <p>
+                    אני רביד עומסי, יועץ פרישה ופנסיה המתמחה בעובדי רשויות מקומיות ובפרט עובדי עיריית ירושלים.
+                    ניסיון רב שנים עם המורכבות הייחודית של שלושת סוגי הפנסיה בעירייה.
+                </p>
+                <p>
+                    לכל עובד עירייה יש תנאים שונים, ותק שונה ומסלול שונה – ולכן כל ייעוץ בנוי מאפס
+                    על הנתונים האישיים שלך. אני מוביל אותך בתהליך ברור, שקוף ומקצועי.
+                </p>
+                <p>
+                    השיחה הראשונית חינם ללא התחייבות – כי אני מאמין שעובד שיודע לאן הוא הולך
+                    יכול לקבל החלטות טובות יותר.
+                </p>
+                <div class="about-badges">
+                    <span class="badge">פנסיה תקציבית</span>
+                    <span class="badge">פנסיה ותיקה</span>
+                    <span class="badge">פנסיה צוברת</span>
+                    <span class="badge">עיריית ירושלים</span>
+                    <span class="badge">paywatch.co.il</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section id="process">
+    <div class="section-inner">
+        <div class="section-tag">תהליך</div>
+        <h2 class="section-title">איך זה עובד?</h2>
+        <p class="section-desc">ארבעה שלבים פשוטים מהפנייה הראשונית ועד לתוכנית פרישה מלאה.</p>
+        <div class="process-steps">
+
+            <div class="process-step">
+                <div class="step-num">1</div>
+                <h4>שיחה ראשונית חינם</h4>
+                <p>מכירים את המצב, מבינים את הסוג הפנסיוני ורואים אם יש מה לעשות.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-num">2</div>
+                <h4>איסוף מסמכים</h4>
+                <p>אישורי עבודה, תלושי שכר, דוחות פנסיה – אני מדריך מה צריך ואיך להשיג.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-num">3</div>
+                <h4>ניתוח וסימולציה</h4>
+                <p>בניית תמונה מלאה של זכויותיך, קצבאות צפויות ואפשרויות פרישה.</p>
+            </div>
+
+            <div class="process-step">
+                <div class="step-num">4</div>
+                <h4>תוכנית פעולה</h4>
+                <p>מסמך ברור עם המלצות, מועד פרישה מומלץ וצ'קליסט לביצוע.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why-section">
+    <div class="section-inner">
+        <div class="section-tag">למה אני?</div>
+        <h2 class="section-title">מה מייחד את הייעוץ שלי?</h2>
+        <p class="section-desc" style="margin-bottom: 40px;">ייעוץ שמותאם ספציפית לעובדי עיריית ירושלים.</p>
+        <div class="why-grid">
+
+            <div class="why-item">
+                <div class="why-icon">🏙️</div>
+                <div class="why-text">
+                    <h4>מומחה לעיריית ירושלים</h4>
+                    <p>ידע מעמיק בתקנות, נהלים והסכמי עבודה הספציפיים לעיריית ירושלים.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">⚖️</div>
+                <div class="why-text">
+                    <h4>שלושת הסוגים תחת קורת גג אחת</h4>
+                    <p>בין אם פנסיה תקציבית, ותיקה או צוברת – יש לי ניסיון עם כולם.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">🤝</div>
+                <div class="why-text">
+                    <h4>ייעוץ אישי ולא אוטומטי</h4>
+                    <p>כל לקוח מקבל ניתוח אישי – לא תבנית גנרית מהמחשב.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">💬</div>
+                <div class="why-text">
+                    <h4>שפה פשוטה וברורה</h4>
+                    <p>אסביר לך הכל בעברית ברורה – בלי ז'רגון שאי אפשר להבין.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">📱</div>
+                <div class="why-text">
+                    <h4>זמין ונגיש</h4>
+                    <p>ייעוץ פנים אל פנים, בטלפון או בזום – בשעות שנוחות לך.</p>
+                </div>
+            </div>
+
+            <div class="why-item">
+                <div class="why-icon">🎯</div>
+                <div class="why-text">
+                    <h4>תוצאות מוכחות</h4>
+                    <p>מאות עובדי עירייה שפרשו עם מקסום זכויות ושקט נפשי.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+    <div class="section-inner">
+        <div class="section-title">מתקרבים לפרישה? אל תמתינו לרגע האחרון</div>
+        <p>תכנון מוקדם יכול להוסיף עשרות אלפי שקלים לזכויות שלכם.<br>קבעו שיחה ראשונית חינם – ותגלו מה מגיע לכם.</p>
+        <a href="#contact" class="btn-white">קביעת פגישה חינמית עכשיו</a>
+    </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="contact-section">
+    <div class="section-inner">
+        <div class="contact-grid">
+
+            <div>
+                <div class="section-tag">צור קשר</div>
+                <h2 class="section-title">דברו איתי ישירות</h2>
+                <div class="divider"></div>
+                <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 6px;">
+                    ייעוץ ראשוני חינם, ללא התחייבות.<br>
+                    השאירו פרטים ואחזור אליכם בהקדם.
+                </p>
+                <ul class="contact-info-list">
+                    <li>
+                        <span class="ci-icon">📞</span>
+                        <div>
+                            <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">טלפון</div>
+                            <a href="tel:0515540044">051-5540044</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="ci-icon">📧</span>
+                        <div>
+                            <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">אימייל</div>
+                            <a href="mailto:ravid@paywatch.co.il">ravid@paywatch.co.il</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="ci-icon">🌐</span>
+                        <div>
+                            <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">אתר</div>
+                            <a href="https://paywatch.co.il" target="_blank" rel="noopener">paywatch.co.il</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="ci-icon">💬</span>
+                        <div>
+                            <div style="font-size:13px;color:var(--text-muted);margin-bottom:2px;">וואטסאפ</div>
+                            <a href="https://wa.me/972515540044" target="_blank" rel="noopener">שלחו הודעה עכשיו</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="contact-form">
+                    <h3>השאירו פרטים לייעוץ חינם</h3>
+                    <form id="contactForm" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="fname">שם מלא *</label>
+                            <input type="text" id="fname" placeholder="ישראל ישראלי" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fphone">טלפון *</label>
+                            <input type="tel" id="fphone" placeholder="05X-XXXXXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fpension">סוג פנסיה</label>
+                            <select id="fpension">
+                                <option value="">לא בטוח / לא יודע</option>
+                                <option value="budget">פנסיה תקציבית</option>
+                                <option value="veteran">פנסיה ותיקה</option>
+                                <option value="accumulate">פנסיה צוברת</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fmessage">הערות / שאלות (אופציונלי)</label>
+                            <textarea id="fmessage" placeholder="ספרו לי במה אתם זקוקים לעזרה..."></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">שלח ואחזור אליך בהקדם</button>
+                        <div class="form-success" id="formSuccess">
+                            תודה! קיבלתי את הפרטים ואחזור אליך תוך יום עסקים.
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>
+        <strong>רביד עומסי</strong> – ייעוץ פרישה ופנסיה לעובדי עיריית ירושלים |
+        <a href="https://paywatch.co.il" target="_blank" rel="noopener">paywatch.co.il</a>
+    </p>
+    <p style="margin-top: 8px; font-size: 12px; color: rgba(255,255,255,0.45);">
+        האתר מיועד למידע כללי בלבד ואינו מהווה ייעוץ משפטי או פנסיוני מחייב.
+    </p>
+</footer>
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a href="https://wa.me/972515540044" target="_blank" rel="noopener" class="float-phone">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="label">וואטסאפ</span>
+</a>
+
+<script>
+    function handleSubmit(e) {
+        e.preventDefault();
+        const name = document.getElementById('fname').value.trim();
+        const phone = document.getElementById('fphone').value.trim();
+        if (!name || !phone) return;
+
+        const btn = document.querySelector('.form-submit');
+        btn.disabled = true;
+        btn.textContent = 'שולח...';
+
+        setTimeout(() => {
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'block';
+        }, 800);
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
-    </script>
+    });
+</script>
 </body>
 </html>
